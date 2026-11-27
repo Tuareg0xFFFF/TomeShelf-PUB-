@@ -4,8 +4,9 @@
 #   curl -fsSL https://raw.githubusercontent.com/Tuareg0xFFFF/TomeShelf-PUB-/main/install.sh | bash
 #
 # Puts the latest release under ~/.local/opt/tomeshelf, links
-# tomeshelf-cli and tomeshelf-tui into ~/.local/bin, and places the launcher
-# entry and icon under ~/.local/share. Re-running updates; so does
+# tomeshelf-cli, tomeshelf-tui and (when the release has it) tomeshelf-gui
+# into ~/.local/bin, and places the launcher entries and icon under
+# ~/.local/share. Re-running updates; so does
 # `tomeshelf-cli update` once installed. Every download is verified against
 # the release's SHA256SUMS before anything on disk is touched, and the sums
 # against the release's Ed25519 signature (SHA256SUMS.sig) when openssl is
@@ -25,7 +26,10 @@
 # Requires: x86_64 or aarch64 Linux, glibc 2.39+, curl, tar, sha256sum. The daemon also
 # needs a few system libraries (mpv, libsecret, sqlite, dbus) that only your
 # package manager can install; the script checks and prints the exact
-# command for your distro.
+# command for your distro. The desktop app also needs Vulkan or OpenGL ES, a
+# GPU driver and the Wayland or X11 libraries; `tomeshelf-gui --check` finds
+# what is missing, and the script runs it. The terminal app needs none of
+# these.
 set -euo pipefail
 
 REPO="Tuareg0xFFFF/TomeShelf-PUB-"
@@ -72,7 +76,7 @@ SHARE_DIR="$PREFIX/share"
 
 if [ "$UNINSTALL" = 1 ]; then
     step "Removing TomeShelf from $INSTALL_DIR"
-    for exe in tomeshelf-cli tomeshelf-tui; do
+    for exe in tomeshelf-cli tomeshelf-tui tomeshelf-gui; do
         link="$BIN_DIR/$exe"
         # Only links that point into this install: never someone else's binary.
         if [ -L "$link" ] && [[ "$(readlink -f "$link")" == "$INSTALL_DIR"/* ]]; then
@@ -80,7 +84,8 @@ if [ "$UNINSTALL" = 1 ]; then
         fi
     done
     rm -rf "$INSTALL_DIR"
-    rm -f "$SHARE_DIR/applications/tomeshelf.desktop" "$SHARE_DIR/pixmaps/tomeshelf.png" \
+    rm -f "$SHARE_DIR/applications/tomeshelf.desktop" "$SHARE_DIR/applications/tomeshelf-gui.desktop" \
+          "$SHARE_DIR/pixmaps/tomeshelf.png" \
           "$SHARE_DIR"/icons/hicolor/*/apps/tomeshelf.png
     say "Removed. Your library, downloads and settings are untouched in ~/.local/share/TomeShelf."
     exit 0
@@ -218,10 +223,15 @@ else
     mkdir -p "$BIN_DIR"
 fi
 
-# Relative links, so the whole prefix can move. The TUI finds its daemon
-# through /proc/self/exe, which resolves the link, so the two stay siblings.
-for exe in tomeshelf-cli tomeshelf-tui; do
-    ln -sfn "../opt/tomeshelf/bin/$exe" "$BIN_DIR/$exe"
+# Relative links, so the whole prefix can move. The TUI and the GUI find
+# their daemon through /proc/self/exe, which resolves the link, so they stay
+# siblings. A release without the GUI removes a GUI link of ours.
+for exe in tomeshelf-cli tomeshelf-tui tomeshelf-gui; do
+    if [ -x "$INSTALL_DIR/bin/$exe" ]; then
+        ln -sfn "../opt/tomeshelf/bin/$exe" "$BIN_DIR/$exe"
+    elif [ -L "$BIN_DIR/$exe" ] && [ "$(readlink "$BIN_DIR/$exe")" = "../opt/tomeshelf/bin/$exe" ]; then
+        rm -f "$BIN_DIR/$exe"
+    fi
 done
 
 # The launcher entry and icon the tarball carries under share/, placed where
@@ -237,30 +247,82 @@ elif [ -f "$INSTALL_DIR/share/tomeshelf.desktop" ]; then
     install -Dm644 "$INSTALL_DIR/share/tomeshelf.desktop" "$SHARE_DIR/applications/tomeshelf.desktop"
     install -Dm644 "$INSTALL_DIR/share/tomeshelf.png" "$SHARE_DIR/pixmaps/tomeshelf.png"
 fi
+# A release without the GUI: its launcher entry would start nothing.
+[ -x "$INSTALL_DIR/bin/tomeshelf-gui" ] || rm -f "$SHARE_DIR/applications/tomeshelf-gui.desktop"
 
 # ------------------------------------------------------------ dependencies
 
+id=""; like=""
+if [ -r /etc/os-release ]; then
+    id="$(. /etc/os-release && printf '%s' "${ID:-}")"
+    like="$(. /etc/os-release && printf '%s' "${ID_LIKE:-}")"
+fi
+case " $id $like " in
+    *" arch "*|*" manjaro "*|*" endeavouros "*) family=arch ;;
+    *" debian "*|*" ubuntu "*) family=debian ;;
+    *" fedora "*|*" rhel "*) family=fedora ;;
+    *) family=other ;;
+esac
+
 missing="$(ldd "$INSTALL_DIR/bin/tomeshelf-cli" 2>/dev/null | awk '/not found/ {print $1}' | sort -u | tr '\n' ' ')"
 if [ -n "$missing" ]; then
-    id=""; like=""
-    if [ -r /etc/os-release ]; then
-        id="$(. /etc/os-release && printf '%s' "${ID:-}")"
-        like="$(. /etc/os-release && printf '%s' "${ID_LIKE:-}")"
-    fi
-    case " $id $like " in
-        *" arch "*|*" manjaro "*|*" endeavouros "*)
-            hint="sudo pacman -S --needed mpv sqlite libsecret dbus" ;;
-        *" debian "*|*" ubuntu "*)
-            hint="sudo apt install libmpv2 libsecret-1-0 libsqlite3-0 libdbus-1-3 libcurl4t64" ;;
-        *" fedora "*|*" rhel "*)
-            hint="sudo dnf install mpv-libs libsecret sqlite-libs dbus-libs libcurl   # mpv-libs is in RPM Fusion" ;;
-        *)
-            hint="install the packages that provide: $missing" ;;
+    case "$family" in
+        arch)   hint="sudo pacman -S --needed mpv sqlite libsecret dbus" ;;
+        debian) hint="sudo apt install libmpv2 libsecret-1-0 libsqlite3-0 libdbus-1-3 libcurl4t64" ;;
+        fedora) hint="sudo dnf install mpv-libs libsecret sqlite-libs dbus-libs libcurl   # mpv-libs is in RPM Fusion" ;;
+        *)      hint="install the packages that provide: $missing" ;;
     esac
     say ""
     warn "installed, but the daemon cannot start until these libraries are present:"
     say "    $missing"
     say "    $hint"
+fi
+
+# The desktop app loads its graphics libraries and the GPU driver at run
+# time, so ldd does not see them. It checks them itself with --check. A
+# machine with only a terminal needs none of them, so a failure here is a
+# warning: the TUI and the daemon work without them.
+gui="$INSTALL_DIR/bin/tomeshelf-gui"
+if [ -x "$gui" ]; then
+    gui_rc=0
+    gui_report="$(timeout 30 "$gui" --check 2>&1)" || gui_rc=$?
+    case "$gui_rc" in
+        0)
+            # The verdict and, if any, the packages that make it better:
+            # everything after the blank line of the report.
+            say ""
+            say "Desktop app: $(printf '%s\n' "$gui_report" | sed -n '/^$/,$p' | sed '1d' | head -1)"
+            printf '%s\n' "$gui_report" | sed -n '/^$/,$p' | sed '1,2d' | sed 's/^/    /'
+            ;;
+        1)
+            say ""
+            warn "the desktop app (tomeshelf-gui) cannot open its window yet. The terminal app does not need these:"
+            printf '%s\n' "$gui_report" | sed 's/^/    /'
+            ;;
+        127)
+            # The loader stopped it before --check could run: a library
+            # that the binary links is missing.
+            gui_missing="$(ldd "$gui" 2>/dev/null | awk '/not found/ {print $1}' | sort -u | tr '\n' ' ')"
+            case "$family" in
+                arch)   gui_hint="sudo pacman -S --needed libxcb libxkbcommon libxkbcommon-x11" ;;
+                debian) gui_hint="sudo apt install libxcb1 libxkbcommon0 libxkbcommon-x11-0" ;;
+                fedora) gui_hint="sudo dnf install libxcb libxkbcommon libxkbcommon-x11" ;;
+                *)      gui_hint="install the packages that provide: $gui_missing" ;;
+            esac
+            say ""
+            warn "the desktop app (tomeshelf-gui) cannot start until these libraries are present. The terminal app does not need them:"
+            say "    $gui_missing"
+            say "    $gui_hint"
+            say "    Then run: tomeshelf-gui --check"
+            ;;
+        124)
+            say ""
+            warn "tomeshelf-gui --check gave no answer in 30 s. Run it again in a terminal."
+            ;;
+        *)
+            # A build from before --check: nothing to report.
+            ;;
+    esac
 fi
 
 # -------------------------------------------------------------------- done
@@ -279,4 +341,8 @@ say ""
 say "Next:"
 say "    tomeshelf-tui"
 say "${DIM}It starts its daemon and opens the form to add your server.${RESET}"
+if [ -x "$INSTALL_DIR/bin/tomeshelf-gui" ]; then
+    say "    tomeshelf-gui"
+    say "${DIM}The same, in a window. Or open \"TomeShelf Desktop\" from your launcher.${RESET}"
+fi
 say "${DIM}Update later with: tomeshelf-cli update   (or re-run this script)${RESET}"
