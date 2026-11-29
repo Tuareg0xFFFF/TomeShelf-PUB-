@@ -14,6 +14,7 @@ I made TomeShelf for my own use, so it follows my preferences:
 - Podcasts are a full part of the app. Discover finds new shows, and the app manages and downloads their episodes.
 - Book collections that you can make and change in the app.
 - Playback control at night with no screen, keyboard or mouse: one, two or three presses of AirPods control playback.
+- A sleep timer that sets itself: again at the next play, or when playback starts at night.
 - One search for books and podcasts.
 
 > For help, see [Support](SUPPORT.md).
