@@ -37,7 +37,7 @@ The apps have the same sync, Offline Library and progress as the Apple app.
 <tr><td align="center" width="50%"><img src="screenshots/linux/desktop/book-detail.png" width="440" alt="Book details"><br><b>Book details</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/stats.png" width="440" alt="Stats"><br><b>Stats</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/linux/desktop/podcasts-home.png" width="440" alt="Podcasts home"><br><b>Podcasts home</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/podcast-episodes.png" width="440" alt="Podcast episodes"><br><b>Podcast episodes</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/linux/desktop/discover.png" width="440" alt="Discover"><br><b>Discover</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/settings-appearance.png" width="440" alt="Settings"><br><b>Settings</b></td></tr>
-<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/books-home-light.png" width="440" alt="Light theme"><br><b>Light theme</b></td></tr>
+<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/player.png" width="440" alt="Player"><br><b>Player</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/books-home-light.png" width="440" alt="Light theme"><br><b>Light theme</b></td></tr>
 </table>
 
 The desktop app shows the library as grids and rows of covers:
