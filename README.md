@@ -5,7 +5,7 @@ TomeShelf is a client for [Audiobookshelf](https://www.audiobookshelf.org/) (ABS
 - **Linux**: free. A desktop app and a terminal app.
 - **Apple**: [TomeShelf on the App Store](https://apps.apple.com/us/app/tomeshelf/id6761666925). One purchase covers iPhone, iPad and Mac.
 
-I made TomeShelf for my own use, so it follows my preferences:
+The design and the features of TomeShelf come from how I listen to audiobooks and podcasts:
 
 - A native app on each platform, from one code base.
 - A modern design.
