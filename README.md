@@ -70,7 +70,7 @@ TomeShelf for Linux is three programs. The daemon does the work, and the two app
 
 - **Daemon** (`tomeshelf-cli`): the Swift core of TomeShelf, the same code as the Apple app. It has no window. It syncs with ABS, plays the audio, downloads books and keeps the library for both apps.
 - **Swift on Linux**: the daemon contains the Swift standard library, so you do not install Swift. It needs glibc 2.39 or later and the libraries in [Requirements](#requirements).
-- **Library**: a SQLite database in `~/.local/share/TomeShelf`. It is a copy of the data on ABS, so the apps open at once and work offline.
+- **Library**: the data for offline use is cached in a SQLite database in `~/.local/share/TomeShelf`.
 - **Audio**: libmpv, the player library of mpv, through PipeWire or PulseAudio. It plays a downloaded book from the disk, and it streams other books from ABS.
 - **Downloads**: libcurl. For the same file, it uses about one twelfth of the CPU time of the Swift network library on Linux.
 - **Sign-in**: the daemon keeps the tokens in the keyring of your desktop (GNOME Keyring or KWallet) through libsecret. If no keyring runs, it keeps them in a file that only your user can read.
