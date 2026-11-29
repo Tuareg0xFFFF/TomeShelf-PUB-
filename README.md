@@ -1,102 +1,179 @@
 # TomeShelf
 
-[TomeShelf](https://apps.apple.com/us/app/tomeshelf/id6761666925) is an Linux, iOS, iPadOS and macOS client for your self-hosted [Audiobookshelf](https://www.audiobookshelf.org/) server. Linux version is free, Apple - universal one time purchase (one purchase covers all Apple targets),
+TomeShelf is a client for [Audiobookshelf](https://www.audiobookshelf.org/) (ABS), the self-hosted server for audiobooks and podcasts. It runs on Linux, iOS, iPadOS and macOS.
 
-This app, originally created for my private use, caters to my preferences (some are probably idiosyncratic):
-- Native app with single codebase
-- Modern UI design
-- Automatic sync with ABS server
-- Full-featured, transparent offline mode: if offline mode is selected (per-server setting), all books will be cached on device automatically. Regardless of offline mode switch, one can always download individual books or remove downloaded book from cache. Individual podcast episodes follow the same pattern - one has full control over caching.
-- Podcasts section is a first class citizen. Podcast discovery is built in.
-- In-app book collections management.
-- Player control for night-time listening where interactions with the screen/keyboard/mouse should be minimal via playback control provided by airpods (single/double/triple presses).
-- In-app podcast lookup, management, caching for offline use.
-- Universal search covers both books and podcasts.
- 
-> Need help? See [Support](SUPPORT.md).
+- **Linux**: free. A desktop app and a terminal app.
+- **Apple**: [TomeShelf on the App Store](https://apps.apple.com/us/app/tomeshelf/id6761666925). One purchase covers iPhone, iPad and Mac.
+
+I made TomeShelf for my own use, so it follows my preferences:
+
+- A native app on each platform, from one code base.
+- A modern design.
+- Automatic sync with the ABS server.
+- A full offline mode. Turn on the Offline Library for a server, and the app keeps a copy of each book on the device. With or without the Offline Library, you can download one book or remove its download. Podcast episodes work in the same way: you decide which episodes to keep.
+- Podcasts are a full part of the app. Discover finds new shows, and the app manages and downloads their episodes.
+- Book collections that you can make and change in the app.
+- Playback control at night with no screen, keyboard or mouse: one, two or three presses of AirPods control playback.
+- One search for books and podcasts.
+
+> For help, see [Support](SUPPORT.md).
 
 ---
 
 ## Linux
 
-Terminal app (`tomeshelf-tui`) over a background daemon (`tomeshelf-cli`) that plays the audio, downloads books and keeps the library. Same sync, offline library and progress as the Apple app. Cover art in terminals with an image protocol (kitty, Ghostty, WezTerm, foot, xterm); elsewhere covers are tiles with the title's initials.
+TomeShelf for Linux is free. It has two apps over one daemon:
 
-### Install
+- **TomeShelf Desktop** (`tomeshelf-gui`): the desktop app.
+- **TomeShelf** (`tomeshelf-tui`): the terminal app.
+- **The daemon** (`tomeshelf-cli`): it plays the audio, downloads books and episodes, and keeps the library. Both apps use it, and they can run at the same time.
 
-No root:
+The apps have the same sync, Offline Library and progress as the Apple app.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Tuareg0xFFFF/TomeShelf-PUB-/main/install.sh | bash
-```
+### Desktop app
 
-Installs under `~/.local/opt/tomeshelf` and links both commands into `~/.local/bin`. If that directory is not on your `$PATH`, the installer says so and prints the line to add. It also checks the system libraries the daemon needs and prints the install command for your distro.
+<table>
+<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/books-home.png" width="440" alt="Home"><br><b>Home</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/books-library.png" width="440" alt="Books"><br><b>Books</b></td></tr>
+<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/book-detail.png" width="440" alt="Book details"><br><b>Book details</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/stats.png" width="440" alt="Stats"><br><b>Stats</b></td></tr>
+<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/podcasts-home.png" width="440" alt="Podcasts home"><br><b>Podcasts home</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/podcast-episodes.png" width="440" alt="Podcast episodes"><br><b>Podcast episodes</b></td></tr>
+<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/discover.png" width="440" alt="Discover"><br><b>Discover</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/settings-appearance.png" width="440" alt="Settings"><br><b>Settings</b></td></tr>
+<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/books-home-light.png" width="440" alt="Light theme"><br><b>Light theme</b></td></tr>
+</table>
 
-### Start
+The desktop app shows the library as grids and rows of covers:
 
-```bash
-tomeshelf-tui
-```
+- **Sidebar**: the sections of each library. Books have Home, Books, Series, Collections, Authors, Narrators and Stats. Podcasts have Home, Podcasts, Discover and Queue. The server menu at the top changes to another server.
+- **Detail pane**: the cover, the progress, the download state and the description of the selected item. A click selects an item, and a second click opens or plays it.
+- **Player**: a bar under each screen, and a full player with the chapters, the speed and the sleep timer. The sleep timer can set itself again at the next play, or when playback starts at night.
+- **Discover**: the Apple Podcasts charts of your region, the genres and a search. Open a show to see its episodes before you subscribe. After a subscribe, the app can fetch the older episodes of the show.
+- **Menus**: right-click a cover for Mark as Played, Download, Favorites, Add to Collection and the other commands.
+- **Back and Forward**: the buttons in the header, or Alt+Left and Alt+Right. The back and forward buttons of a mouse also work, and so does a sideways swipe with two fingers on a touchpad.
+- **Keys**: the same keys as the terminal app. Settings → Keys lists them.
+- **Themes**: light, dark or the appearance of the system, seven built-in themes, an accent color, the font and the text size. A theme is a JSON file. Put your own theme files in `~/.config/tomeshelf/themes/`.
 
-Or open TomeShelf from your desktop's app menu; it runs in a terminal. The app starts its daemon, and on first run opens the form to add your server. One copy of the app runs at a time.
-
-### Stop
-
-Press `q`. The daemon the app started stops with it, so if something is playing the app asks first: *Playback will stop — quit? (y/n)*. Closing the terminal window stops both without asking.
-
-To keep listening with the app closed, run the daemon yourself, in its own terminal or a tmux pane:
-
-```bash
-tomeshelf-cli serve
-```
-
-`tomeshelf-tui` then attaches to that daemon instead of starting one. Quitting the app leaves playback running, and opening it again picks up where it is. Stop the daemon with `Ctrl-C` in its terminal.
-
-### Update
-
-In the app: it checks for a new release every hour and names it in the footer. Press `U` (Shift-U) and confirm. It downloads the release, verifies its signature, installs it, and restarts the daemon and the app; playback stops during the restart.
-
-From the command line, with the app closed:
-
-```bash
-tomeshelf-cli update           # install the latest release
-tomeshelf-cli update --check   # only say whether there is one
-```
-
-`tomeshelf-tui --update` and re-running the install line do the same. These only replace the files: an app or daemon that is already running keeps the old version until it is started again.
-
-### Uninstall
-
-Quit the app, and stop any `tomeshelf-cli serve`, first.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Tuareg0xFFFF/TomeShelf-PUB-/main/install.sh | bash -s -- --uninstall
-```
-
-Removes binaries, links and the launcher entry. Data stays in `~/.local/share/TomeShelf` (library, downloads, settings) and the daemon log in `~/.local/state/tomeshelf`; delete those to remove everything. Sign-in tokens: keyring entries labelled TomeShelf, or `secrets.json` in the data directory when no keyring is running.
-
-### Details
-
-Requirements: x86_64 or aarch64; glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+, rolling distros); mpv, libsecret, sqlite, dbus. The installer itself needs curl, tar and sha256sum.
-
-Releases carry one tarball per architecture (`bin/`, `VERSION`, `LICENSE`, `share/`), `SHA256SUMS`, and `SHA256SUMS.sig`. The updater verifies both. The installer always verifies the checksum, and the signature when `openssl` is installed.
-
-`tomeshelf-cli help` lists the daemon's other commands (sign in, sync, listening sessions).
-
-### Screenshots
+### Terminal app
 
 <table>
 <tr><td align="center" width="50%"><img src="screenshots/linux/books-home.png" width="440" alt="Home"><br><b>Home</b></td><td align="center" width="50%"><img src="screenshots/linux/books-collections.png" width="440" alt="Collections"><br><b>Collections</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/linux/books-player.png" width="440" alt="Player"><br><b>Player</b></td><td align="center" width="50%"><img src="screenshots/linux/books-miniplayer.png" width="440" alt="Mini player"><br><b>Mini player</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/linux/books-stats.png" width="440" alt="Stats"><br><b>Stats</b></td><td align="center" width="50%"><img src="screenshots/linux/podcasts-home.png" width="440" alt="Podcasts home"><br><b>Podcasts home</b></td></tr>
-<tr><td align="center" width="50%"><img src="screenshots/linux/podcasts-latest.png" width="440" alt="Latest episodes"><br><b>Latest episodes</b></td><td align="center" width="50%"><img src="screenshots/linux/podcasts-discover.png" width="440" alt="Discover"><br><b>Discover</b></td></tr>
-<tr><td align="center" width="50%"><img src="screenshots/linux/podcasts-player.png" width="440" alt="Episode player"><br><b>Episode player</b></td></tr>
+<tr><td align="center" width="50%"><img src="screenshots/linux/podcasts-discover.png" width="440" alt="Discover"><br><b>Discover</b></td><td align="center" width="50%"><img src="screenshots/linux/podcasts-player.png" width="440" alt="Episode player"><br><b>Episode player</b></td></tr>
 </table>
+
+The terminal app has the same sections, detail pane, player and menus as the desktop app, and is fully controlled from the keyboard. Press `?` for the keys of each screen.
+
+The terminal app draws real cover art in terminals with an image protocol: kitty, Ghostty and WezTerm (kitty graphics), and foot, WezTerm and xterm (sixel). In other terminals, a cover is a tile with the initials of the title. tmux does not pass images, so its panes show tiles. `tomeshelf-tui --covers` tells which protocol the terminal has, and why.
+
+### How it works
+
+- **The daemon** is the Swift core of TomeShelf, the same code as the Apple app. It keeps the library in SQLite, plays audio with libmpv, and downloads with libcurl. It keeps the sign-in tokens in the keyring of the desktop (Secret Service).
+- **The control API**: the apps talk to the daemon over HTTP on 127.0.0.1 only. A token in a file that only your user can read protects the API.
+- **The desktop app** is written in Rust with GPUI, the UI framework of the Zed editor. It draws with Vulkan or OpenGL ES, on Wayland or X11.
+- **The terminal app** is written in Rust with ratatui.
+- **Media keys**: the daemon shows the item that plays to the desktop through MPRIS. Media keys, headset buttons and the media controls of the desktop work.
+- **One daemon**: if a daemon runs, an app attaches to it. If no daemon runs, the app starts one, and stops it when the app closes.
+
+### Requirements
+
+- x86_64 or aarch64, with glibc 2.39 or later: Ubuntu 24.04 or later, Debian 13 or later, Fedora 40 or later, and rolling distros.
+- The daemon: mpv (libmpv), libsecret, SQLite, libcurl and D-Bus.
+- The desktop app: Vulkan or OpenGL ES with a driver for your GPU, on Wayland or X11. A desktop install has most of these already. `tomeshelf-gui --check` lists the parts that your system does not have, and the command that installs them.
+- The installer: curl, tar and sha256sum. With `openssl`, it also checks the signature of the release.
+
+### Install
+
+You do not need root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Tuareg0xFFFF/TomeShelf-PUB-/main/install.sh | bash
+```
+
+The installer puts TomeShelf in `~/.local/opt/tomeshelf` and links `tomeshelf-gui`, `tomeshelf-tui` and `tomeshelf-cli` into `~/.local/bin`. If that directory is not on your `$PATH`, the installer tells you the line to add. It also adds TomeShelf Desktop and TomeShelf to the app menu of your desktop.
+
+The installer checks the system libraries of the daemon and of the desktop app. If your system does not have a library, the installer prints the command that installs it on your distro.
+
+### Start
+
+**Desktop app**: open TomeShelf Desktop from the app menu, or run:
+
+```bash
+tomeshelf-gui
+```
+
+With no server, the app opens on Servers. Click Add Server and sign in.
+
+**Terminal app**: open TomeShelf from the app menu (it runs in a terminal), or run:
+
+```bash
+tomeshelf-tui
+```
+
+On the first start, the terminal app opens the form to add your server. One copy of the terminal app runs at a time.
+
+### Stop
+
+**Desktop app**: close the window. If the app started the daemon, the daemon stops too, and playback stops.
+
+**Terminal app**: press `q`. If the app started the daemon and something plays, the app asks first: *Playback will stop — quit? (y/n)*. When you close the terminal window, the app and the daemon stop with no question.
+
+To listen with the apps closed, start the daemon yourself, in its own terminal or in a tmux pane:
+
+```bash
+tomeshelf-cli serve
+```
+
+Then the apps attach to that daemon and do not start one. When you close an app, playback continues. When you open it again, it shows what plays. To stop the daemon, press `Ctrl-C` in its terminal.
+
+### Update
+
+TomeShelf looks for a new release every hour.
+
+- **Desktop app**: when a release is available, the bottom of the sidebar shows **Update to** and the version. Click it. Settings → Updates shows your version and has **Check Now**. The new version starts when you open the app again.
+- **Terminal app**: the footer shows the new release. Press `U` (Shift-U) and confirm. The app restarts the daemon and itself on the new version. Playback stops during the restart.
+
+From the command line, with the apps closed:
+
+```bash
+tomeshelf-cli update           # install the latest release
+tomeshelf-cli update --check   # only tell whether a release is available
+```
+
+`tomeshelf-tui --update` and the install command do the same. Each update downloads the release, checks its signature and installs it. These commands only replace the files: an app or a daemon that runs keeps the old version until it starts again.
+
+### Uninstall
+
+First close the apps, and stop each `tomeshelf-cli serve`. Then run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Tuareg0xFFFF/TomeShelf-PUB-/main/install.sh | bash -s -- --uninstall
+```
+
+This removes the programs, the links and the entries of the app menu. Your data stays. To remove all of it, delete these too:
+
+- `~/.local/share/TomeShelf`: the library and the downloads.
+- `~/.config/tomeshelf-cli.plist`: the settings of the daemon, for example autoplay and the sleep timer.
+- `~/.config/tomeshelf`: the settings and the themes of the desktop app.
+- `~/.local/state/tomeshelf`: the log of the daemon, and the layout of the apps.
+- `~/.cache/tomeshelf`: the covers.
+- The sign-in tokens: the keyring entries with the label TomeShelf. With no keyring, the tokens are in `secrets.json` in the data directory.
+
+### Release files
+
+Each release has one tarball for each architecture (`bin/`, `VERSION`, `LICENSE` and `share/`), `SHA256SUMS` and `SHA256SUMS.sig`. The updater checks both files. The installer always checks the checksum, and checks the signature when `openssl` is installed.
+
+`tomeshelf-cli help` lists the other commands of the daemon, for example sign-in, sync and the listening sessions.
+
+### Support TomeShelf
+
+TomeShelf for Linux is free. If it is useful to you, you can support its work with a tip on [PayPal](https://paypal.me/tuaregoxffff) or [Ko-fi](https://ko-fi.com/tuaregoxffff). It is optional, and nothing in the apps depends on it.
+
+For help with a problem, see [Support](SUPPORT.md).
 
 ---
 
 ## iPhone Duo screenshots
 
-Taken on the iPhone Duo simulator. The folded cover screen first, then the inner screen held open like a book, where the player spreads across both pages.
+These are from the iPhone Duo simulator. First the folded outer screen, then the inner screen, open like a book. On the inner screen, the player uses both pages.
 
 <table>
 <tr><td align="center" width="50%"><img src="screenshots/iphone-duo/books-01-home-folded.png" width="300" alt="Folded — Home"><br><b>Folded — Home</b></td><td align="center" width="50%"><img src="screenshots/iphone-duo/player-book-folded.png" width="300" alt="Folded — Player"><br><b>Folded — Player</b></td></tr>
@@ -110,14 +187,14 @@ Taken on the iPhone Duo simulator. The folded cover screen first, then the inner
 
 ## iOS and iPadOS screenshots
 
-Taken on an iPad Mini.
+These are from an iPad mini.
 
-### Getting started
+### First start
 
 #### Add a server
 <img src="screenshots/01-add-server.png" width="320" alt="Add Server">
 
-Server configuration window pops up automatically. Multiple servers are supported.
+The Add Server window opens on the first start. You can add more than one server.
 
 ---
 
@@ -127,7 +204,7 @@ Server configuration window pops up automatically. Multiple servers are supporte
 
 <img src="screenshots/02-home.png" width="320" alt="Home">
 
-Notice ABS server version and status displayed in the bottom part of the sidebar, along with the app version.
+The bottom of the sidebar shows the status and the version of the ABS server, and the version of the app.
 
 <img src="screenshots/03-home-now-playing.png" width="320" alt="Home with mini player">
 
@@ -145,7 +222,7 @@ Notice ABS server version and status displayed in the bottom part of the sidebar
 
 <img src="screenshots/07-player.png" width="320" alt="Player">
 
-Notice chapter marks in the progress bar.
+The progress bar shows a mark at the start of each chapter.
 
 #### Player — chapters
 
@@ -177,7 +254,7 @@ Notice chapter marks in the progress bar.
 
 <img src="screenshots/14-episode-notes.png" width="320" alt="Episode notes">
 
-#### Podcasts — now playing
+#### Podcasts with the mini player
 
 <img src="screenshots/15-podcasts-now-playing.png" width="320" alt="Podcasts with mini player">
 
@@ -197,7 +274,7 @@ Notice chapter marks in the progress bar.
 
 <img src="screenshots/19-add-podcast-search.png" width="320" alt="Add podcast search">
 
-In-app search for new podcasts
+Search for new podcasts in the app.
 
 <img src="screenshots/20-add-podcast-detail.png" width="320" alt="Add podcast details">
 
@@ -209,4 +286,4 @@ In-app search for new podcasts
 
 <img src="screenshots/21-search.png" width="320" alt="Library search">
 
-Search is global, notice how Sean Carrol's books and podcasts are picked up.
+One search finds books and podcasts: here, it finds the books and the podcasts of Sean Carroll.
