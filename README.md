@@ -66,11 +66,20 @@ The terminal app draws real cover art in terminals with an image protocol: kitty
 
 ### How it works
 
-- **The daemon** is the Swift core of TomeShelf, the same code as the Apple app. It keeps the library in SQLite, plays audio with libmpv, and downloads with libcurl. It keeps the sign-in tokens in the keyring of the desktop (Secret Service).
-- **The control API**: the apps talk to the daemon over HTTP on 127.0.0.1 only. A token in a file that only your user can read protects the API.
-- **The desktop app** is written in Rust with GPUI, the UI framework of the Zed editor. It draws with Vulkan or OpenGL ES, on Wayland or X11.
-- **The terminal app** is written in Rust with ratatui.
-- **Media keys**: the daemon shows the item that plays to the desktop through MPRIS. Media keys, headset buttons and the media controls of the desktop work.
+TomeShelf for Linux is three programs. The daemon does the work, and the two apps show it.
+
+- **Daemon** (`tomeshelf-cli`): the Swift core of TomeShelf, the same code as the Apple app. It has no window. It syncs with ABS, plays the audio, downloads books and keeps the library for both apps.
+- **Swift on Linux**: the daemon contains the Swift standard library, so you do not install Swift. It needs glibc 2.39 or later and the libraries in [Requirements](#requirements).
+- **Library**: a SQLite database in `~/.local/share/TomeShelf`. It is a copy of the data on ABS, so the apps open at once and work offline.
+- **Audio**: libmpv, the player library of mpv, through PipeWire or PulseAudio. It plays a downloaded book from the disk, and it streams other books from ABS.
+- **Downloads**: libcurl. For the same file, it uses about one twelfth of the CPU time of the Swift network library on Linux.
+- **Sign-in**: the daemon keeps the tokens in the keyring of your desktop (GNOME Keyring or KWallet) through libsecret. If no keyring runs, it keeps them in a file that only your user can read.
+- **Control API**: the apps talk to the daemon over HTTP on 127.0.0.1 only, with a token from a file that only your user can read. The daemon sends each change to the apps at once (server-sent events), so the two apps always agree.
+- **Media keys**: the daemon shows the item that plays to the desktop over D-Bus (MPRIS). Media keys, headset buttons and the media controls of the desktop work.
+- **Desktop app** (`tomeshelf-gui`): Rust and GPUI, the UI framework of the Zed editor. GPUI draws the full window on the GPU, so large grids of covers scroll smoothly.
+- **Vulkan**: GPUI draws through wgpu, which uses Vulkan, or OpenGL ES if Vulkan is not available. The app connects directly to Wayland or X11, with no GTK or Qt.
+- **Terminal app** (`tomeshelf-tui`): Rust and ratatui. It needs no graphics driver, and it works in any terminal.
+- **Terminal graphics**: covers are real pictures in terminals with an image protocol: kitty graphics (kitty, Ghostty, WezTerm), Sixel (foot, xterm) or iTerm2. The app asks the terminal at start. With no protocol, each cover is a tile with the initials of the title.
 - **One daemon**: if a daemon runs, an app attaches to it. If no daemon runs, the app starts one, and stops it when the app closes.
 
 ### Requirements
