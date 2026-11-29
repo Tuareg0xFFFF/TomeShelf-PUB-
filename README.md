@@ -11,7 +11,7 @@ I made TomeShelf for my own use, so it follows my preferences:
 - A modern design.
 - Automatic sync with the ABS server.
 - A full offline mode. Turn on the Offline Library for a server, and the app keeps a copy of each book on the device. With or without the Offline Library, you can download one book or remove its download. Podcast episodes work in the same way: you decide which episodes to keep.
-- Podcasts are a full part of the app. Discover finds new shows, and the app manages and downloads their episodes.
+- Podcasts are a full part of the app. Discover finds new shows and adds them to your ABS server, which downloads their episodes.
 - Book collections that you can make and change in the app.
 - Playback control at night with no screen, keyboard or mouse: one, two or three presses of AirPods control playback.
 - A sleep timer that sets itself: again at the next play, or when playback starts at night.
