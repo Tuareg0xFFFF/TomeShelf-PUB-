@@ -1,5 +1,7 @@
 # TomeShelf
 
+![TomeShelf for Linux: the desktop app plays a book, and a pause in the terminal app also pauses the desktop app](screenshots/linux/demo.gif)
+
 TomeShelf is an independent, third-party client for [Audiobookshelf](https://www.audiobookshelf.org/) (ABS), the self-hosted server for audiobooks and podcasts. It is not affiliated with the Audiobookshelf project. It runs on Linux, iOS, iPadOS and macOS.
 
 - **Linux**: free. A desktop app and a terminal app.
@@ -30,8 +32,6 @@ TomeShelf for Linux is free. It has two apps over one daemon:
 - **The daemon** (`tomeshelf-cli`): it plays the audio, downloads books and episodes, and keeps the library. Both apps use it, and they can run at the same time.
 
 The apps have the same sync, Offline Library and progress as the Apple app.
-
-![TomeShelf for Linux: the desktop app plays a book, and a pause in the terminal app also pauses the desktop app](screenshots/linux/demo.gif)
 
 ### Desktop app
 
