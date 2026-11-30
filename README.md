@@ -1,6 +1,6 @@
 # TomeShelf
 
-TomeShelf is a client for [Audiobookshelf](https://www.audiobookshelf.org/) (ABS), the self-hosted server for audiobooks and podcasts. It runs on Linux, iOS, iPadOS and macOS.
+TomeShelf is an independent, third-party client for [Audiobookshelf](https://www.audiobookshelf.org/) (ABS), the self-hosted server for audiobooks and podcasts. It is not affiliated with the Audiobookshelf project. It runs on Linux, iOS, iPadOS and macOS.
 
 - **Linux**: free. A desktop app and a terminal app.
 - **Apple**: [TomeShelf on the App Store](https://apps.apple.com/us/app/tomeshelf/id6761666925). One purchase covers iPhone, iPad and Mac.
