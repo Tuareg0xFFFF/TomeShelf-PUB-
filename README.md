@@ -31,6 +31,8 @@ TomeShelf for Linux is free. It has two apps over one daemon:
 
 The apps have the same sync, Offline Library and progress as the Apple app.
 
+![TomeShelf for Linux: the desktop app plays a book, and a pause in the terminal app also pauses the desktop app](screenshots/linux/demo.gif)
+
 ### Desktop app
 
 <table>
