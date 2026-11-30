@@ -30,7 +30,9 @@ The design and the features of TomeShelf come from how I listen to audiobooks an
 TomeShelf for Linux is free, and it has two apps. Use the one that you like:
 
 - **TomeShelf Desktop** (`tomeshelf-gui`): the desktop app, with grids of covers in a native window.
-- **TomeShelf** (`tomeshelf-tui`): the terminal app, fully controlled from the keyboard.
+- **TomeShelf** (`tomeshelf-tui`): the terminal app, with the same sections and real cover images in your terminal.
+
+Both apps take the keyboard and the mouse.
 
 One install gives you both apps and the daemon (`tomeshelf-cli`), which plays the audio, downloads books and episodes, and keeps the library.
 
@@ -68,7 +70,7 @@ The desktop app shows the library as grids and rows of covers:
 <tr><td align="center" width="50%"><img src="screenshots/linux/podcasts-discover.png" width="440" alt="Discover"><br><b>Discover</b></td><td align="center" width="50%"><img src="screenshots/linux/podcasts-player.png" width="440" alt="Episode player"><br><b>Episode player</b></td></tr>
 </table>
 
-The terminal app has the same sections, detail pane, player and menus as the desktop app, and is fully controlled from the keyboard. Press `?` for the keys of each screen.
+The terminal app has the same sections, detail pane, player and menus as the desktop app. Use the keyboard or the mouse: click, right-click for a menu, scroll, and drag the border of a pane. Press `?` for the keys of each screen.
 
 The terminal app draws real cover art in terminals with an image protocol: kitty, Ghostty and WezTerm (kitty graphics), and foot, WezTerm and xterm (sixel). In other terminals, a cover is a tile with the initials of the title. tmux does not pass images, so its panes show tiles. `tomeshelf-tui --covers` tells which protocol the terminal has, and why.
 
