@@ -7,6 +7,8 @@ TomeShelf is an independent, third-party client for [Audiobookshelf](https://www
 - **Linux**: free. A desktop app and a terminal app.
 - **Apple**: [TomeShelf on the App Store](https://apps.apple.com/us/app/tomeshelf/id6761666925). One purchase covers iPhone, iPad and Mac.
 
+TomeShelf is in active development. Work on it started in March 2026. The Linux apps had [more than 40 releases](https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/releases) after the first one in September 2026. Each new Linux release is signed, and the updater checks the signature before it installs the release. Automatic tests cover the shared core and each app.
+
 The design and the features of TomeShelf come from how I listen to audiobooks and podcasts:
 
 - A native app on each platform, from one code base.
@@ -19,7 +21,7 @@ The design and the features of TomeShelf come from how I listen to audiobooks an
 - A sleep timer that sets itself: again at the next play, or when playback starts at night.
 - One search for books and podcasts.
 
-> For help, see [Support](SUPPORT.md).
+> For help, see [Support](SUPPORT.md). For a question or an idea, start a [discussion](https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/discussions).
 
 ---
 

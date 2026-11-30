@@ -2,13 +2,17 @@
 
 TomeShelf is an Audiobookshelf client for iPhone, iPad, Mac and Linux. Here is how to get help, report a problem, or ask for a feature.
 
-Last updated: October 18, 2026
+Last updated: November 29, 2026
 
 ## Getting help
 
-Open an issue on GitHub:
+For a problem, open an issue on GitHub:
 
 **https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/issues**
+
+For a question or an idea, start a discussion:
+
+**https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/discussions**
 
 ## Before you open an issue
 
