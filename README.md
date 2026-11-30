@@ -305,3 +305,7 @@ These are from the iPhone Duo simulator. First the folded outer screen, then the
 <tr><td align="center" width="50%"><img src="screenshots/iphone-duo/podcasts-01-home-unfolded-sidebar.png" width="440" alt="Unfolded — Podcasts home"><br><b>Unfolded — Podcasts home</b></td><td align="center" width="50%"><img src="screenshots/iphone-duo/podcasts-02-library-unfolded-sidebar.png" width="440" alt="Unfolded — Podcasts library"><br><b>Unfolded — Podcasts library</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/iphone-duo/podcasts-03-discover-unfolded.png" width="440" alt="Unfolded — Discover"><br><b>Unfolded — Discover</b></td></tr>
 </table>
+
+## License
+
+The source code of TomeShelf is not public. The MIT license in [LICENSE](LICENSE) covers the release files of TomeShelf for Linux.
