@@ -38,6 +38,10 @@ One install gives you both apps and the daemon (`tomeshelf-cli`), which plays th
 
 The apps have the same sync, Offline Library and progress as the Apple app.
 
+A 54-second demo, with no sound: the desktop app first, then the terminal app.
+
+https://github.com/user-attachments/assets/ce088bfc-9e76-4ceb-bba6-3ad2a4712d27
+
 ### Desktop app
 
 <table>
