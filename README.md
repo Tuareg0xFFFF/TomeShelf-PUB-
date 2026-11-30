@@ -1,6 +1,6 @@
 # TomeShelf
 
-![TomeShelf for Linux: the desktop app plays a book, and a pause in the terminal app also pauses the desktop app](screenshots/linux/demo.gif)
+![TomeShelf for Linux: the desktop app (left) and the terminal app (right), both on Books Home](screenshots/linux/apps.webp)
 
 TomeShelf is an independent, third-party client for [Audiobookshelf](https://www.audiobookshelf.org/) (ABS), the self-hosted server for audiobooks and podcasts. It is not affiliated with the Audiobookshelf project. It runs on Linux, iOS, iPadOS and macOS.
 
@@ -27,11 +27,12 @@ The design and the features of TomeShelf come from how I listen to audiobooks an
 
 ## Linux
 
-TomeShelf for Linux is free. It has two apps over one daemon:
+TomeShelf for Linux is free, and it has two apps. Use the one that you like:
 
-- **TomeShelf Desktop** (`tomeshelf-gui`): the desktop app.
-- **TomeShelf** (`tomeshelf-tui`): the terminal app.
-- **The daemon** (`tomeshelf-cli`): it plays the audio, downloads books and episodes, and keeps the library. Both apps use it, and they can run at the same time.
+- **TomeShelf Desktop** (`tomeshelf-gui`): the desktop app, with grids of covers in a native window.
+- **TomeShelf** (`tomeshelf-tui`): the terminal app, fully controlled from the keyboard.
+
+One install gives you both apps and the daemon (`tomeshelf-cli`), which plays the audio, downloads books and episodes, and keeps the library.
 
 The apps have the same sync, Offline Library and progress as the Apple app.
 
@@ -81,7 +82,7 @@ TomeShelf for Linux is three programs. The daemon does the work, and the two app
 - **Audio**: libmpv, the player library of mpv, through PipeWire or PulseAudio. It plays a downloaded book from the disk, and it streams other books from ABS.
 - **Downloads**: libcurl. For the same file, it uses about one twelfth of the CPU time of the Swift network library on Linux.
 - **Sign-in**: the daemon keeps the tokens in the keyring of your desktop (GNOME Keyring or KWallet) through libsecret. If no keyring runs, it keeps them in a file that only your user can read.
-- **Control API**: the apps talk to the daemon over HTTP on 127.0.0.1 only, with a token from a file that only your user can read. The daemon sends each change to the apps at once (server-sent events), so the two apps always agree.
+- **Control API**: the apps talk to the daemon over HTTP on 127.0.0.1 only, with a token from a file that only your user can read. The daemon sends each change to the apps at once (server-sent events).
 - **Media keys**: the daemon shows the item that plays to the desktop over D-Bus (MPRIS). Media keys, headset buttons and the media controls of the desktop work.
 - **Desktop app** (`tomeshelf-gui`): Rust and GPUI, the UI framework of the Zed editor. GPUI draws the full window on the GPU, so large grids of covers scroll smoothly.
 - **Vulkan**: GPUI draws through wgpu, which uses Vulkan, or OpenGL ES if Vulkan is not available. The app connects directly to Wayland or X11, with no GTK or Qt.
