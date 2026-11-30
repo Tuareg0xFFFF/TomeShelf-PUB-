@@ -29,8 +29,8 @@ The design and the features of TomeShelf come from how I listen to audiobooks an
 
 TomeShelf for Linux is free, and it has two apps. Use the one that you like:
 
-- **TomeShelf Desktop** (`tomeshelf-gui`): the desktop app, with grids of covers in a native window.
-- **TomeShelf** (`tomeshelf-tui`): the terminal app, with the same sections and real cover images in your terminal.
+- **TomeShelf Desktop** (`tomeshelf-gui`): an ultra-fast, GPU-accelerated desktop app.
+- **TomeShelf** (`tomeshelf-tui`): the same app in your terminal, with real cover images.
 
 Both apps take the keyboard and the mouse.
 
