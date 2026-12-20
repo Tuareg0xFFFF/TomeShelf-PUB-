@@ -22,6 +22,8 @@ The design and the features of TomeShelf come from how I listen to audiobooks an
 - One search for books and podcasts.
 
 > For help, see [Support](SUPPORT.md). For a question or an idea, start a [discussion](https://github.com/Tuareg0xFFFF/TomeShelf-PUB-/discussions).
+>
+> ❤️ TomeShelf for Linux is free. If it is useful to you, you can support its work with a tip on [PayPal](https://paypal.me/tuaregoxffff) or [Ko-fi](https://ko-fi.com/tuaregoxffff).
 
 ---
 
