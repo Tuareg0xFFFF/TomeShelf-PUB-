@@ -48,7 +48,7 @@ https://github.com/user-attachments/assets/ce088bfc-9e76-4ceb-bba6-3ad2a4712d27
 <tr><td align="center" width="50%"><img src="screenshots/linux/desktop/books-home.png" width="440" alt="Home"><br><b>Home</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/books-library.png" width="440" alt="Books"><br><b>Books</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/linux/desktop/book-detail.png" width="440" alt="Book details"><br><b>Book details</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/stats.png" width="440" alt="Stats"><br><b>Stats</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/linux/desktop/podcasts-home.png" width="440" alt="Podcasts home"><br><b>Podcasts home</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/podcast-episodes.png" width="440" alt="Podcast episodes"><br><b>Podcast episodes</b></td></tr>
-<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/discover.png" width="440" alt="Discover"><br><b>Discover</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/settings-appearance.png" width="440" alt="Settings"><br><b>Settings</b></td></tr>
+<tr><td align="center" width="50%"><img src="screenshots/linux/desktop/discover.png" width="440" alt="Discover"><br><b>Discover</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/settings-appearance.png" width="440" alt="Themes"><br><b>Themes</b></td></tr>
 <tr><td align="center" width="50%"><img src="screenshots/linux/desktop/player.png" width="440" alt="Player"><br><b>Player</b></td><td align="center" width="50%"><img src="screenshots/linux/desktop/books-home-light.png" width="440" alt="Light theme"><br><b>Light theme</b></td></tr>
 </table>
 
@@ -61,7 +61,8 @@ The desktop app shows the library as grids and rows of covers:
 - **Menus**: right-click a cover for Mark as Played, Download, Favorites, Add to Collection and the other commands.
 - **Back and Forward**: the buttons in the header, or Alt+Left and Alt+Right. The back and forward buttons of a mouse also work, and so does a sideways swipe with two fingers on a touchpad.
 - **Keys**: the same keys as the terminal app. Settings → Keys lists them.
-- **Themes**: light, dark or the appearance of the system, seven built-in themes, an accent color, the font and the text size. A theme is a JSON file. Put your own theme files in `~/.config/tomeshelf/themes/`.
+- **Themes**: 40 built-in themes, for example TomeShelf, Tokyo Night, Catppuccin, Gruvbox, Nord and Rosé Pine. Choose a light one and a dark one, or follow the system. You can also choose an accent color, the font and the text size. Put your own theme files (JSON) in `~/.config/tomeshelf/themes/`.
+- **Omarchy**: on [Omarchy](https://omarchy.org), choose Follow Omarchy. TomeShelf then changes its theme with your desktop.
 
 ### Terminal app
 
